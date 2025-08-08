@@ -21,15 +21,6 @@ class BaseEmbedding():
         self.name = name
 
     def encode(self, text: str) -> Any:
-        """
-        Encode the input text into an embedding vector.
-        
-        Args:
-            text (str): The input text to encode.
-        
-        Returns:
-            Any: The embedding vector representation of the input text.
-        """
         raise NotImplementedError("This method should be implemented by subclasses.")
     
 class APIBaseEmbedding(BaseEmbedding):

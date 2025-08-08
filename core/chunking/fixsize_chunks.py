@@ -7,7 +7,7 @@ from langchain.text_splitter import RecursiveCharacterTextSplitter
 from langchain_core.documents import Document
 
 loger = logging.getLogger(__name__)
-class ProcessData:
+class fixsize_chunks:
     def __init__(self, chuck_size : int = 1000, chuck_overlap : int = 100):
         self.chuck_size = chuck_size
         self.chuck_overlap = chuck_overlap
@@ -55,7 +55,7 @@ class ProcessData:
         
 if __name__ == "__main__":
     # Example usage
-    processor = ProcessData()
+    processor = fixsize_chunks()
     pdf_path = Path("/home/quang/Downloads/Ky thuat xay dung-1718.pdf")
     documents = processor.load_pdf(pdf_path)
     chunks = processor.split_text(documents)

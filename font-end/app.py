@@ -1,7 +1,7 @@
 import streamlit as st
 import requests
 
-BASE_URL = "http://localhost:8001"
+BASE_URL = "http://localhost:8000"
 
 st.title("Wellcome to the RAG App")
 
@@ -12,7 +12,7 @@ st.title("RAG Chatbot")
 if "chat_history" not in st.session_state:
     st.session_state.chat_history = []
 
-# Display chat messages (like ChatGPT style)
+# Display chat messages
 for i, (role, message) in enumerate(st.session_state.chat_history):
     if role == "user":
         with st.chat_message("user"):
@@ -28,11 +28,24 @@ if user_input := st.chat_input("Ask something..."):
 
     # Call backend
     try:
-        response = requests.post(f"{BASE_URL}/ask", json={"question": user_input})
+        response = requests.post(f"{BASE_URL}/api/search", json=
+                                 [
+                                    {
+                                        "role": "user",
+                                        "parts": [
+                                            {
+                                                "text": user_input
+                                            }
+                                        ]
+                                    }
+                                ])
         if response.status_code == 200:
-            answer = response.json().get("answer", "No answer returned.")
-        else:
-            answer = "Error: Failed to fetch response."
+            res_json = response.json()
+            parts = res_json.get("parts", [])
+            if parts and isinstance(parts, list) and "text" in parts[0]:
+                answer = parts[0]["text"]
+            else:
+                answer = "Error: Failed to fetch response."
     except Exception as e:
         answer = f"Exception: {e}"
 
