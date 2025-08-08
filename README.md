@@ -17,6 +17,7 @@
 - [ Overview](#-overview)
 - [ Features](#-features)
 - [ Project Structure](#-project-structure)
+  - [ Vector Database](#-project-vectordb)
   - [ Project Index](#-project-index)
 - [ Getting Started](#-getting-started)
   - [ Prerequisites](#-prerequisites)
@@ -62,7 +63,11 @@
     ├── requirment.txt
     └── serve.py
 ```
+### Vector Database 
+1. MoggoDB <img width="1312" height="586" alt="image" src="https://github.com/user-attachments/assets/394faab6-bc67-4f96-bf4d-284150b50970" />
 
+2. FAISS
+3. ChormaDB
 
 ###  Project Index
 <details open>

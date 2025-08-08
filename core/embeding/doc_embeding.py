@@ -37,7 +37,7 @@ class VectorStore():
     # pdf_path = Path("/home/quang/Downloads/Ky thuat xay dung-1718.pdf")
     # documents = processor.load_pdf(pdf_path)
     # chunks = processor.split_text(documents)
-    # texts = [chunks[:1], chunks[:2], chunks[3:4]]  # Giả sử bạn có một danh sách các đoạn văn bản
+    # texts = [chunks[:1], chunks[:2], chunks[3:4]]
     # for text in texts:
     #     vector_store = embedding.create_vector_store(text)
     #     embedding.save_vector_store("vector_store_path")

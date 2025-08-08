@@ -1,7 +1,7 @@
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_community.vectorstores import FAISS
 from langchain_core.documents import Document
-from core.embeding.base import BaseEmbedding
+from .base import BaseEmbedding
 from config.config import *
 
 import os
